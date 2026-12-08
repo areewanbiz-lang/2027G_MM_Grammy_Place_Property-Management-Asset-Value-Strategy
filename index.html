@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMM Grammy Place: 2027 Property Management & Asset Value Strategy</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F2C59',
+              dark: '#091B38',
+              light: '#1A3E78'
+            },
+            gold: {
+              DEFAULT: '#B8860B',
+              bright: '#D4AF37',
+              soft: '#FBF6E8'
+            },
+            teal: {
+              DEFAULT: '#1E6B6E',
+              light: '#E8F4F4'
+            },
+            slatebg: '#F8FAFC'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].exec-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1E6B6E 0%, #B8860B 100%);
+      outline: none;
+    }
+    input[type="range"].exec-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0F2C59;
+      border: 3px solid #D4AF37;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(9, 27, 56, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].exec-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"].exec-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0F2C59;
+      border: 3px solid #D4AF37;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(9, 27, 56, 0.35);
+    }
+
+    /* Floating Interactive Tooltip */
+    #chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      transform: translateY(4px);
+      max-width: 300px;
+    }
+    #chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SVG Bar Hover Effects */
+    .svg-interactive-bar {
+      transition: opacity 0.18s ease, filter 0.18s ease;
+      cursor: pointer;
+    }
+    .svg-interactive-bar:hover {
+      opacity: 0.88;
+      filter: brightness(1.06);
+    }
+
+    /* Print-Ready Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      section, .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-soft selection:text-navy-dark">
+
+  <!-- Floating Tooltip for All Interactive Charts -->
+  <div id="chart-tooltip" class="bg-navy-dark text-white text-xs rounded-xl px-3.5 py-2.5 shadow-xl border border-gold-bright/40 leading-relaxed">
+    <div id="tooltip-title" class="font-semibold text-gold-bright mb-1"></div>
+    <div id="tooltip-body" class="text-slate-100 space-y-0.5"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-50 bg-navy-dark/95 backdrop-blur-md border-b border-gold-bright/25 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-bright to-gold flex items-center justify-center text-navy-dark font-serif font-bold text-lg shrink-0 shadow">
+            G
+          </div>
+          <div class="truncate">
+            <div class="font-serif font-bold text-sm sm:text-base tracking-wide text-white truncate">GMM Grammy Place</div>
+            <div class="text-[11px] text-slate-300 truncate">2027 Property Management Strategy</div>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-xs font-medium text-slate-200">
+          <a href="#governance" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-bright transition">Anchor &amp; RPT</a>
+          <a href="#valuation" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-bright transition">Value &amp; CAPEX</a>
+          <a href="#market" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-bright transition">Market &amp; Engines</a>
+          <a href="#esg" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-bright transition">TREES-EB &amp; Law</a>
+          <a href="#roadmap" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-bright transition">100-Day Plan</a>
+        </nav>
+
+        <button onclick="window.print()" class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gold-bright hover:bg-gold text-navy-dark font-semibold text-xs transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-navy-dark via-navy to-[#133A63] text-white">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#D4AF37 1px, transparent 1px); background-size: 26px 26px;"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold-bright/40 text-gold-bright text-xs font-semibold tracking-wider uppercase mb-4">
+            Executive Strategic Proposal | Head of Property Management
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+            GMM Grammy Place: 2027 Property Management &amp; Asset Value Strategy
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+            Independent Proposal for Head of Property Management | Prepared by <strong class="text-white">Areewan</strong> for <strong class="text-white">Khun Bongkoch</strong>, VP Hiring, <strong class="text-white">Geurt Fah Co., Ltd.</strong>
+          </p>
+
+          <!-- Exact Hero Metadata Strip -->
+          <div class="mt-5 flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-navy-dark/80 border border-gold-bright/50 text-xs sm:text-sm font-medium text-slate-100">
+              Asset: GMM Grammy Place | Initial Drafting: 13–19 Oct 2026 | Research Cut-Off: 29 Oct 2026 | FX: THB 33.91 per USD
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 sm:p-5 max-w-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-gold-bright mb-1.5">Organising Objective</div>
+          <div class="text-lg font-serif font-bold text-white">8X% to 9X% Verified Occupancy</div>
+          <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+            Protect the April 2027 anchor lease renewal first, verify the signed rent roll and NLA baseline, and lift sustainable NOI through disciplined commercial and operational stewardship.
+          </p>
+        </div>
+      </div>
+
+      <!-- Hero KPI Strip (4 Executive Cards) -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1 -->
+        <div class="bg-white text-slate-900 rounded-2xl p-5 shadow-md border-t-4 border-gold-bright flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-navy/75">GRAMMY Master Lease Runway</div>
+            <div class="mt-2 text-3xl font-serif font-bold text-navy-dark">183 Days</div>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              To 30 Apr 2027 expiry (17,137.33 m² / 44.51% implied tower base; THB 14.82M [$0.44M USD]/mo).
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-600 leading-snug">
+            GMM Music allocation: THB 219.00M ($6.46M USD) of THB 347.16M ($10.24M USD) 2-yr contract (not certified area).
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white text-slate-900 rounded-2xl p-5 shadow-md border-t-4 border-gold flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-navy/75">Oct 2026 Disclosed 5-Lease Run-Rate</div>
+            <div class="mt-2 text-3xl font-serif font-bold text-navy-dark">THB 30.64M/mo</div>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              ($0.90M USD/mo); stepping to THB 30.71M Nov, THB 30.92M ($0.91M) Dec, and THB 31.48M ($0.93M) final contractual ceiling.
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-gold">
+            Combined rent &amp; service fees
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white text-slate-900 rounded-2xl p-5 shadow-md border-t-4 border-navy flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-navy/75">GRAMMY 3% Net Assets RPT Screen</div>
+            <div class="mt-2 text-3xl font-serif font-bold text-navy-dark">THB 140.29M</div>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              ($4.14M USD; TorChor. 46/2568 effective 1 Jul 2026). ONEE 3% Equity screen: THB 212.15M ($6.26M USD).
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-navy">
+            Legal &amp; Company Secretary to verify route
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white text-slate-900 rounded-2xl p-5 shadow-md border-t-4 border-teal flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-navy/75">2nd-Gen Fitted Suite Simple Payback</div>
+            <div class="mt-2 text-3xl font-serif font-bold text-navy-dark">2.25 Years</div>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              THB 7,494/m² refresh pilot vs. 5.25–9.00 years for new builds under Knight Frank 2026 benchmarks.
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-teal">
+            Clears standard 3-year Bangkok office lease
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+    <!-- SECTION 1: ANCHOR LEASE PROTECTION & TORCHOR. 46/2568 GOVERNANCE -->
+    <section id="governance" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Section 01</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-dark mt-1">Anchor Lease Protection &amp; TorChor. 46/2568 Governance</h2>
+        </div>
+        <p class="text-xs text-slate-500 max-w-md sm:text-right">
+          Indicative related party screening across GRAMMY and ONEE renewals, five lease run rate progression, and April 2027 partial surrender sensitivity.
+        </p>
+      </div>
+
+      <!-- RPT Horizontal Bar Chart Card -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-navy-dark">Related Party Renewal Value vs. 3% Net Assets / Equity Screen</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Hover over any bar to inspect THB value, USD equivalent (THB 33.91/USD), percentage of Net Assets / Equity, and governance gate.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-navy"></span>GRAMMY Scenarios</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-teal"></span>ONEE / ONE31 Scenarios</span>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg id="rpt-chart" viewBox="0 0 920 355" class="w-full min-w-[680px] h-auto" role="img" aria-label="Related Party Renewal Value vs 3 Percent Net Assets and Equity Screen">
+            <!-- Background grid lines (0 to 600M, plot x: 230 to 810 => width 580) -->
+            <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3">
+              <line x1="230" y1="30" x2="230" y2="295" stroke="#CBD5E1" stroke-dasharray="none" />
+              <line x1="326.7" y1="30" x2="326.7" y2="295" />
+              <line x1="423.3" y1="30" x2="423.3" y2="295" />
+              <line x1="520.0" y1="30" x2="520.0" y2="295" />
+              <line x1="616.7" y1="30" x2="616.7" y2="295" />
+              <line x1="713.3" y1="30" x2="713.3" y2="295" />
+              <line x1="810.0" y1="30" x2="810.0" y2="295" />
+            </g>
+
+            <!-- X-Axis Labels -->
+            <g fill="#64748B" font-size="11" text-anchor="middle" font-weight="500">
+              <text x="230" y="314">THB 0M</text>
+              <text x="326.7" y="314">100M</text>
+              <text x="423.3" y="314">200M</text>
+              <text x="520.0" y="314">300M</text>
+              <text x="616.7" y="314">400M</text>
+              <text x="713.3" y="314">500M</text>
+              <text x="810.0" y="314">600M</text>
+            </g>
+
+            <!-- Bars (scale: 580 / 600 = 0.96667 px per THB M) -->
+            <!-- 1. GRAMMY 1-yr flat: 177.81M => 171.9px -->
+            <g class="svg-interactive-bar" data-title="GRAMMY 1-Year Flat Renewal" data-body="Contract Value: THB 177.81M ($5.24M USD)|Rate Basis: THB 864.63/m²/mo|Sizing: 3.80% of Parent NA (exceeds 3% screen)|Gate: Verify exemptions &amp; Board / IFA / Shareholder route with Legal.">
+              <text x="220" y="61" text-anchor="end" fill="#0F172A" font-size="12" font-weight="600">GRAMMY 1-yr flat (THB 864.63/m²)</text>
+              <rect x="230" y="42" width="171.9" height="28" rx="6" fill="#0F2C59" />
+              <text x="409" y="60" fill="#0F2C59" font-size="11.5" font-weight="700">THB 177.81M ($5.24M) | 3.80% NA</text>
+            </g>
+
+            <!-- 2. GRAMMY 2-yr flat: 355.62M => 343.8px -->
+            <g class="svg-interactive-bar" data-title="GRAMMY 2-Year Flat Renewal" data-body="Contract Value: THB 355.62M ($10.49M USD)|Sizing: 7.60% of Parent NA (exceeds 3% screen)|Gate: Mandatory Board, Audit Committee, IFA &amp; Shareholder review unless exemption confirmed.">
+              <text x="220" y="103" text-anchor="end" fill="#0F172A" font-size="12" font-weight="600">GRAMMY 2-yr flat</text>
+              <rect x="230" y="84" width="343.8" height="28" rx="6" fill="#0F2C59" />
+              <text x="581" y="102" fill="#0F2C59" font-size="11.5" font-weight="700">THB 355.62M ($10.49M) | 7.60% NA</text>
+            </g>
+
+            <!-- 3. GRAMMY 2-yr (+5% p.a.): 382.73M => 370.0px -->
+            <g class="svg-interactive-bar" data-title="GRAMMY 2-Year (+5% p.a. Escalation)" data-body="Contract Value: THB 382.73M ($11.29M USD)|Sizing: 8.18% of Parent NA (exceeds 3% screen)|Gate: Requires independent market appraisal &amp; full Large-RPT protocol.">
+              <text x="220" y="145" text-anchor="end" fill="#0F172A" font-size="12" font-weight="600">GRAMMY 2-yr (+5% p.a.)</text>
+              <rect x="230" y="126" width="370.0" height="28" rx="6" fill="#1A3E78" />
+              <text x="607" y="144" fill="#0F2C59" font-size="11.5" font-weight="700">THB 382.73M ($11.29M) | 8.18% NA</text>
+            </g>
+
+            <!-- 4. GRAMMY 3-yr (+3% p.a.): 566.08M => 547.2px -->
+            <g class="svg-interactive-bar" data-title="GRAMMY 3-Year (+3% p.a. Escalation)" data-body="Contract Value: THB 566.08M ($16.69M USD)|Sizing: 12.11% of Parent NA (exceeds 3% screen)|Gate: Full Large-RPT protocol; engage Company Secretary on Day 1.">
+              <text x="220" y="187" text-anchor="end" fill="#0F172A" font-size="12" font-weight="600">GRAMMY 3-yr (+3% p.a.)</text>
+              <rect x="230" y="168" width="547.2" height="28" rx="6" fill="#091B38" />
+              <text x="784" y="186" fill="#091B38" font-size="11.5" font-weight="700">THB 566.08M ($16.69M)</text>
+            </g>
+
+            <!-- 5. ONEE Office 3-yr flat: 403.95M => 390.5px -->
+            <g class="svg-interactive-bar" data-title="ONEE Office 3-Year Flat Renewal" data-body="Contract Value: THB 403.95M ($11.91M USD)|Sizing: 5.71% of ONEE Equity (THB 7,071.82M)|Gate: Exceeds 3% Equity screen (THB 212.15M); plan ahead of Apr 2028 expiry.">
+              <text x="220" y="229" text-anchor="end" fill="#0F172A" font-size="12" font-weight="600">ONEE Office 3-yr flat</text>
+              <rect x="230" y="210" width="390.5" height="28" rx="6" fill="#1E6B6E" />
+              <text x="628" y="228" fill="#1E6B6E" font-size="11.5" font-weight="700">THB 403.95M ($11.91M) | 5.71% Eq</text>
+            </g>
+
+            <!-- 6. ONE31 Studio 3-yr flat: 151.10M => 146.1px -->
+            <g class="svg-interactive-bar" data-title="ONE31 Studio 3-Year Flat (Standalone)" data-body="Contract Value: THB 151.10M ($4.46M USD)|Sizing: 2.14% of ONEE Equity (below 3% standalone)|Aggregation Note: 6-month aggregation with ONEE Office lifts combined exposure to THB 555.05M ($16.37M USD / 7.85% Equity).">
+              <text x="220" y="271" text-anchor="end" fill="#0F172A" font-size="12" font-weight="600">ONE31 Studio 3-yr (standalone)</text>
+              <rect x="230" y="252" width="146.1" height="28" rx="6" fill="#478C8F" />
+              <text x="383" y="270" fill="#1E6B6E" font-size="11.5" font-weight="700">THB 151.10M ($4.46M) | 2.14% Eq*</text>
+            </g>
+
+            <!-- Reference Line 1: GRAMMY 3% NA Screen = 140.29M => x = 230 + 135.6 = 365.6 -->
+            <line x1="365.6" y1="24" x2="365.6" y2="295" stroke="#B8860B" stroke-width="2" stroke-dasharray="6,4" />
+            <rect x="292" y="4" width="148" height="20" rx="4" fill="#FBF6E8" stroke="#B8860B" stroke-width="1" />
+            <text x="366" y="18" text-anchor="middle" fill="#8A6300" font-size="10.5" font-weight="700">GRAMMY 3% NA: 140.29M</text>
+
+            <!-- Reference Line 2: ONEE 3% Equity Screen = 212.15M => x = 230 + 205.1 = 435.1 -->
+            <line x1="435.1" y1="24" x2="435.1" y2="295" stroke="#1E6B6E" stroke-width="2" stroke-dasharray="6,4" />
+            <rect x="368" y="328" width="144" height="20" rx="4" fill="#E8F4F4" stroke="#1E6B6E" stroke-width="1" />
+            <text x="440" y="342" text-anchor="middle" fill="#1E6B6E" font-size="10.5" font-weight="700">ONEE 3% Eq: 212.15M</text>
+          </svg>
+        </div>
+
+        <p class="text-[11px] text-slate-500 mt-2">
+          *ONE31 Studio standalone sits below ONEE's 3% Equity threshold, but executing ONE31 Studio and ONEE Office within a 6-month aggregation window lifts combined exposure to THB 555.05M ($16.37M USD; 7.85% Equity).
+        </p>
+
+        <!-- Prominent Governance Clarification Box -->
+        <div class="mt-5 rounded-xl bg-gold-soft/80 border border-gold/40 p-4 sm:p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">!</div>
+            <div>
+              <h4 class="text-sm font-bold text-navy-dark">Important Governance Clarification (TorChor. 46/2568, effective 1 July 2026)</h4>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                These figures are indicative screening calculations, not legal determinations. The <strong>14 December 2026 (GRAMMY, 46 days from 29 Oct cut-off)</strong> and <strong>31 December 2026 (ONEE, 63 days from 29 Oct cut-off)</strong> dates are published <strong>minority shareholder AGM agenda proposal windows</strong>, distinct from the board sponsored RPT approval timetable and not renewal approval deadlines. Legal and the Company Secretary must confirm classification, aggregation, exemptions, and any required Board, Audit Committee, IFA, or Shareholder approval route.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclosed 5-Lease Schedule & Run-Rate Progression -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 5-Lease Table -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-navy-dark">Five SET Disclosed Related Party Leases</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-4">Contractual rent and service fee schedules anchored to the 29 Oct 2026 cut-off with scheduled contractual step-ups.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-navy text-white">
+                    <th class="py-2.5 px-3 rounded-tl-lg font-semibold">Agreement</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Area (m²)</th>
+                    <th class="py-2.5 px-2.5 font-semibold">Expiry</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Days (29 Oct)</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Oct Base</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Dec Live</th>
+                    <th class="py-2.5 px-3 rounded-tr-lg font-semibold text-right">Final</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-semibold text-navy-dark">1. GRAMMY Master</td>
+                    <td class="py-2.5 px-2.5 text-right">17,137.33</td>
+                    <td class="py-2.5 px-2.5">30 Apr 2027</td>
+                    <td class="py-2.5 px-2.5 text-right font-bold text-gold">183</td>
+                    <td class="py-2.5 px-2.5 text-right">14.82M</td>
+                    <td class="py-2.5 px-2.5 text-right">14.82M</td>
+                    <td class="py-2.5 px-3 text-right">14.82M</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-semibold text-navy-dark">2. ONE31 Studio*</td>
+                    <td class="py-2.5 px-2.5 text-right">2,449.91</td>
+                    <td class="py-2.5 px-2.5">30 Nov 2027</td>
+                    <td class="py-2.5 px-2.5 text-right">397</td>
+                    <td class="py-2.5 px-2.5 text-right">3.98M</td>
+                    <td class="py-2.5 px-2.5 text-right text-teal font-semibold">4.20M</td>
+                    <td class="py-2.5 px-3 text-right">4.20M</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-semibold text-navy-dark">3. ONEE Office</td>
+                    <td class="py-2.5 px-2.5 text-right">12,359.65</td>
+                    <td class="py-2.5 px-2.5">30 Apr 2028</td>
+                    <td class="py-2.5 px-2.5 text-right">549</td>
+                    <td class="py-2.5 px-2.5 text-right">10.69M</td>
+                    <td class="py-2.5 px-2.5 text-right">10.69M</td>
+                    <td class="py-2.5 px-3 text-right">11.22M</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-semibold text-navy-dark">4. GMMTV Fl. 31</td>
+                    <td class="py-2.5 px-2.5 text-right">943.65</td>
+                    <td class="py-2.5 px-2.5">30 Apr 2028</td>
+                    <td class="py-2.5 px-2.5 text-right">549</td>
+                    <td class="py-2.5 px-2.5 text-right">0.82M</td>
+                    <td class="py-2.5 px-2.5 text-right">0.82M</td>
+                    <td class="py-2.5 px-3 text-right">0.84M</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-semibold text-navy-dark">5. Earlier GMMTV</td>
+                    <td class="py-2.5 px-2.5 text-right">407.56</td>
+                    <td class="py-2.5 px-2.5">31 Oct 2028</td>
+                    <td class="py-2.5 px-2.5 text-right">733</td>
+                    <td class="py-2.5 px-2.5 text-right">0.35M</td>
+                    <td class="py-2.5 px-2.5 text-right text-teal font-semibold">0.41M</td>
+                    <td class="py-2.5 px-3 text-right">0.41M</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="bg-slate-100 font-bold text-navy-dark">
+                    <td class="py-2.5 px-3 rounded-bl-lg">Unrounded Sum</td>
+                    <td class="py-2.5 px-2.5 text-right">33,298.10</td>
+                    <td class="py-2.5 px-2.5">2027–2028</td>
+                    <td class="py-2.5 px-2.5 text-right">THB/mo</td>
+                    <td class="py-2.5 px-2.5 text-right">30.64M</td>
+                    <td class="py-2.5 px-2.5 text-right text-teal">30.92M</td>
+                    <td class="py-2.5 px-3 rounded-br-lg text-right text-gold">31.48M</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-600 leading-relaxed">
+            <strong>Contractual Note:</strong> The 2025 master lease disclosure allocates <strong>THB 219.00M ($6.46M USD)</strong> of the <strong>THB 347.16M ($10.24M USD)</strong> two year contract value to GMM Music (63.1% by value); this is not a certified area allocation. *Separate 4 storey ONE31 Studio is excluded from the 43 storey tower NLA denominator.
+          </div>
+        </div>
+
+        <!-- Monthly Run-Rate Progression SVG Chart -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-navy-dark">Monthly Run Rate Progression</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">Disclosed 5-lease contractual sum (THB M / month; hover for USD).</p>
+          </div>
+          <svg viewBox="0 0 420 230" class="w-full h-auto" role="img" aria-label="Monthly Run Rate Progression">
+            <line x1="35" y1="185" x2="395" y2="185" stroke="#CBD5E1" stroke-width="1.5" />
+            <!-- Scale: 29.5M to 32.0M => height 130px (y: 185 down to 55) -->
+            <!-- Oct 30.64M => 1.14 / 2.5 * 130 = 59.3px => y=125.7 -->
+            <g class="svg-interactive-bar" data-title="October 2026 (Baseline)" data-body="THB 30.64M ($0.90M USD) / month|Primary research baseline (29 Oct 2026)|GRAMMY share: 48.35%">
+              <rect x="55" y="125" width="58" height="60" rx="6" fill="#0F2C59" />
+              <text x="84" y="116" text-anchor="middle" fill="#0F2C59" font-size="11.5" font-weight="700">30.64M</text>
+              <text x="84" y="103" text-anchor="middle" fill="#64748B" font-size="10">($0.90M)</text>
+              <text x="84" y="203" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">Oct 2026</text>
+              <text x="84" y="216" text-anchor="middle" fill="#64748B" font-size="9.5">Baseline</text>
+            </g>
+
+            <!-- Nov 30.71M => 1.21 / 2.5 * 130 = 62.9px => y=122.1 -->
+            <g class="svg-interactive-bar" data-title="November 2026 (+THB 61k Step)" data-body="THB 30.71M ($0.91M USD) / month|Earlier GMMTV lease step up (+THB 61,134/mo)|Effective 1 Nov 2026">
+              <rect x="145" y="122" width="58" height="63" rx="6" fill="#334E7B" />
+              <text x="174" y="113" text-anchor="middle" fill="#0F2C59" font-size="11.5" font-weight="700">30.71M</text>
+              <text x="174" y="100" text-anchor="middle" fill="#64748B" font-size="10">($0.91M)</text>
+              <text x="174" y="203" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">Nov 2026</text>
+              <text x="174" y="216" text-anchor="middle" fill="#64748B" font-size="9.5">GMMTV Step</text>
+            </g>
+
+            <!-- Dec 30.92M => 1.42 / 2.5 * 130 = 73.8px => y=111.2 -->
+            <g class="svg-interactive-bar" data-title="December 2026 (ONE31 Studio Step)" data-body="THB 30.92M ($0.91M USD) / month|THB 371.10M ($10.94M USD) annualised|ONE31 Studio step up (+THB 218,654/mo)">
+              <rect x="235" y="111" width="58" height="74" rx="6" fill="#1E6B6E" />
+              <text x="264" y="102" text-anchor="middle" fill="#1E6B6E" font-size="11.5" font-weight="700">30.92M</text>
+              <text x="264" y="89" text-anchor="middle" fill="#64748B" font-size="10">($0.91M)</text>
+              <text x="264" y="203" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">Dec 2026</text>
+              <text x="264" y="216" text-anchor="middle" fill="#1E6B6E" font-size="9.5" font-weight="600">ONE31 Step</text>
+            </g>
+
+            <!-- Final 31.48M => 1.98 / 2.5 * 130 = 103.0px => y=82 -->
+            <g class="svg-interactive-bar" data-title="Final Contractual Ceiling" data-body="THB 31.48M ($0.93M USD) / month|Comparative non-concurrent final-rate sum|GRAMMY + ONE31 = 60.40% maturity share">
+              <rect x="325" y="82" width="58" height="103" rx="6" fill="#B8860B" />
+              <text x="354" y="73" text-anchor="middle" fill="#8A6300" font-size="11.5" font-weight="700">31.48M</text>
+              <text x="354" y="60" text-anchor="middle" fill="#64748B" font-size="10">($0.93M)</text>
+              <text x="354" y="203" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">Final Rate</text>
+              <text x="354" y="216" text-anchor="middle" fill="#64748B" font-size="9.5">Non-Concurrent</text>
+            </g>
+          </svg>
+          <div class="mt-2 text-[11px] text-slate-500">
+            December live run rate equals <strong>THB 371.10M ($10.94M USD)</strong> annualised across all five disclosed agreements.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive April 2027 Partial Surrender Simulator + 9M 2026 Business Segment Context -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-navy-dark text-white rounded-2xl p-6 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-bright">Interactive Sensitivity Tool</span>
+              <h3 class="text-xl font-bold text-white mt-0.5">April 2027 Partial Surrender Simulator</h3>
+            </div>
+            <div class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-gold-bright/50 text-center">
+              <span class="text-xs text-slate-300">Modelled Surrender:</span>
+              <span id="sim-pct-label" class="ml-1.5 text-lg font-bold text-gold-bright">10%</span>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <input id="surrender-slider" type="range" min="5" max="20" step="1" value="10" class="exec-slider" aria-label="Partial surrender percentage" />
+            <div class="flex justify-between text-[11px] text-slate-300 mt-2 font-medium">
+              <span>5% (857 m²)</span>
+              <span>10% (1,714 m²)</span>
+              <span>15% (2,571 m²)</span>
+              <span>20% (3,427 m²)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+              <div class="text-[11px] text-slate-300">Surrendered Area</div>
+              <div id="sim-area" class="text-lg font-bold text-white mt-1">1,714 m²</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">of 17,137.33 m²</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+              <div class="text-[11px] text-slate-300">Occupancy Impact</div>
+              <div id="sim-occ" class="text-lg font-bold text-gold-bright mt-1">-4.45 pts</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">on 38,502.20 m² base</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+              <div class="text-[11px] text-slate-300">Annual Charges at Risk</div>
+              <div id="sim-rev" class="text-lg font-bold text-white mt-1">THB 17.78M</div>
+              <div id="sim-rev-usd" class="text-[10px] text-gold-bright mt-0.5">($0.52M USD/yr)</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+              <div class="text-[11px] text-slate-300">Implied Value Sensitivity</div>
+              <div id="sim-val" class="text-base sm:text-lg font-bold text-white mt-1">115.1–130.4M</div>
+              <div id="sim-val-usd" class="text-[10px] text-slate-300 mt-0.5">($3.39–$3.85M USD)</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-3.5">
+            Illustrative sensitivity at Year 2 disclosed rate (THB 864.63/m²/mo), 55% NOI conversion, and unified 8.5% to 7.5% capitalisation rate band.
+          </p>
+        </div>
+
+        <!-- 9M 2026 Business Segment Context -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-teal">9M 2026 Corporate Filing</div>
+            <h3 class="text-lg font-bold text-navy-dark mt-1">Segment Divergence Context</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              GRAMMY's 9M 2026 MD&amp;A shows contrasting segment performance, guiding separate engagement with Music and Home Shopping heads:
+            </p>
+            <div class="mt-4 space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-teal-light/60 border border-teal/20">
+                <div class="flex justify-between font-bold text-teal">
+                  <span>GMM Music</span>
+                  <span>+4.5% YoY</span>
+                </div>
+                <div class="text-slate-700 mt-0.5">THB 3,032.30M ($89.42M USD); international JV expansion.</div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/80">
+                <div class="flex justify-between font-bold text-amber-800">
+                  <span>GMM O Shopping (Fl. 11–14)</span>
+                  <span>-13.5% YoY</span>
+                </div>
+                <div class="text-slate-700 mt-0.5">THB 580.50M ($17.12M USD); focus early space discussions here.</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex justify-between font-bold text-navy-dark">
+                  <span>GMM Z (Fl. 14)</span>
+                  <span class="text-teal">+32.0% YoY</span>
+                </div>
+                <div class="text-slate-700 mt-0.5">THB 116.70M ($3.44M USD).</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+            No floor release has been confirmed; engage Music and Home Shopping units separately.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ASSET VALUE CREATION & CAPEX DISCIPLINE -->
+    <section id="valuation" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Section 02</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-dark mt-1">Asset Value Creation &amp; CAPEX Discipline</h2>
+        </div>
+        <p class="text-xs text-slate-500 max-w-md sm:text-right">
+          Unified 7.5% to 8.5% capitalisation rate valuation sensitivities and Knight Frank 2026 fitted suite payback benchmarks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Unified Cap Rate Table & Range Bars -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+          <h3 class="text-lg font-bold text-navy-dark">Unified 7.5% to 8.5% Capitalisation Rate Sensitivity</h3>
+          <p class="text-xs text-slate-500 mt-0.5 mb-5">Illustrative implied capital value across NOI uplift and recurring OPEX efficiency scenarios.</p>
+
+          <div class="space-y-4">
+            <!-- Row 1 -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex justify-between items-baseline text-xs">
+                <span class="font-bold text-navy-dark">Recurring Net OPEX Saving (THB 1.00M/yr)</span>
+                <span class="font-bold text-teal">THB 11.76M – 13.33M</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">($0.35M to $0.39M USD) | Direct 100% NOI flow-through</div>
+              <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+                <div class="bg-teal h-2 rounded-full" style="width: 8%;"></div>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex justify-between items-baseline text-xs">
+                <span class="font-bold text-navy-dark">50% Advertised Pool Capture (NOI THB 9.65M/yr)</span>
+                <span class="font-bold text-navy">THB 113.6M – 128.7M</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">($3.35M to $3.80M USD) | 55% illustrative NOI conversion</div>
+              <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+                <div class="bg-navy h-2 rounded-full" style="width: 49%;"></div>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex justify-between items-baseline text-xs">
+                <span class="font-bold text-navy-dark">100% Advertised Pool Capture (NOI THB 19.31M/yr)</span>
+                <span class="font-bold text-navy">THB 227.1M – 257.4M</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">($6.70M to $7.59M USD) | 3,788.77 m² raw portal pool</div>
+              <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+                <div class="bg-navy-light h-2 rounded-full" style="width: 96%;"></div>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="p-3.5 rounded-xl bg-gold-soft/70 border border-gold/40">
+              <div class="flex justify-between items-baseline text-xs">
+                <span class="font-bold text-navy-dark">Scenario A: 10-Pt Occupancy Uplift (~3,850 m²)</span>
+                <span class="font-bold text-gold">THB 230.80M – 261.57M</span>
+              </div>
+              <div class="text-[11px] text-slate-600 mt-0.5">($6.81M to $7.71M USD) | NOI THB 19.62M/yr at 55% conversion</div>
+              <div class="w-full bg-amber-200/70 h-2 rounded-full mt-2 overflow-hidden">
+                <div class="bg-gold h-2 rounded-full" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Payback Chart -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-navy-dark">387 m² Fitted Suite Pilot vs. Knight Frank 2026</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">Simple payback period (years) on THB 1.29M/yr incremental net rent vs. standard 3.0-year Bangkok office lease.</p>
+          </div>
+
+          <svg viewBox="0 0 540 250" class="w-full h-auto" role="img" aria-label="Fitted Suite Payback Comparison">
+            <!-- Grid lines: 0 to 10 years (x: 165 to 495 => 330px => 33px per year) -->
+            <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3">
+              <line x1="165" y1="28" x2="165" y2="205" stroke="#CBD5E1" stroke-dasharray="none" />
+              <line x1="231" y1="28" x2="231" y2="205" />
+              <line x1="297" y1="28" x2="297" y2="205" />
+              <line x1="363" y1="28" x2="363" y2="205" />
+              <line x1="429" y1="28" x2="429" y2="205" />
+              <line x1="495" y1="28" x2="495" y2="205" />
+            </g>
+
+            <!-- X-Axis Labels -->
+            <g fill="#64748B" font-size="10.5" text-anchor="middle">
+              <text x="165" y="222">0 yr</text>
+              <text x="231" y="222">2 yrs</text>
+              <text x="297" y="222">4 yrs</text>
+              <text x="363" y="222">6 yrs</text>
+              <text x="429" y="222">8 yrs</text>
+              <text x="495" y="222">10 yrs</text>
+            </g>
+
+            <!-- Bar 1: 2nd Gen Refresh: 2.25 yrs => 74.25px -->
+            <g class="svg-interactive-bar" data-title="Second Generation Refresh Pilot" data-body="Unit Cost: THB 7,494/m²|Total CAPEX (387 m²): THB 2.90M ($85,520 USD)|Simple Payback: 2.25 years|Clears standard 3-year lease horizon.">
+              <text x="155" y="61" text-anchor="end" fill="#0F172A" font-size="11.5" font-weight="700">2nd-Gen Refresh Pilot</text>
+              <rect x="165" y="42" width="74.3" height="28" rx="6" fill="#1E6B6E" />
+              <text x="247" y="60" fill="#1E6B6E" font-size="11.5" font-weight="700">2.25 yrs (THB 2.90M)</text>
+            </g>
+
+            <!-- Bar 2: KF Basic New Build: 5.25 yrs => 173.25px -->
+            <g class="svg-interactive-bar" data-title="Knight Frank 2026 Basic New Build" data-body="Unit Cost: THB 17,503/m² ($516/m²)|Total CAPEX (387 m²): THB 6.77M ($0.20M USD)|Simple Payback: 5.25 years|Exceeds standard 3-year lease term.">
+              <text x="155" y="103" text-anchor="end" fill="#334155" font-size="11.5" font-weight="600">KF 2026 Basic Build</text>
+              <rect x="165" y="84" width="173.3" height="28" rx="6" fill="#475569" />
+              <text x="345" y="102" fill="#334155" font-size="11.5" font-weight="600">5.25 yrs (THB 6.77M)</text>
+            </g>
+
+            <!-- Bar 3: KF Mid/Standard: 7.50 yrs => 247.5px -->
+            <g class="svg-interactive-bar" data-title="Knight Frank 2026 Mid / Standard" data-body="Unit Cost: THB 25,000/m² ($737/m²)|Total CAPEX (387 m²): THB 9.68M ($0.29M USD)|Simple Payback: 7.50 years|Reinforces JLL flight to efficiency thesis.">
+              <text x="155" y="145" text-anchor="end" fill="#334155" font-size="11.5" font-weight="600">KF 2026 Mid / Standard</text>
+              <rect x="165" y="126" width="247.5" height="28" rx="6" fill="#64748B" />
+              <text x="419" y="144" fill="#334155" font-size="11.5" font-weight="600">7.50 yrs (9.68M)</text>
+            </g>
+
+            <!-- Bar 4: KF High/Premium: 9.00 yrs => 297.0px -->
+            <g class="svg-interactive-bar" data-title="Knight Frank 2026 High / Premium" data-body="Unit Cost: THB 29,987/m² ($884/m²)|Total CAPEX (387 m²): THB 11.60M ($0.34M USD)|Simple Payback: 9.00 years|Avoid speculative luxury fit-out.">
+              <text x="155" y="187" text-anchor="end" fill="#334155" font-size="11.5" font-weight="600">KF 2026 High / Premium</text>
+              <rect x="165" y="168" width="297.0" height="28" rx="6" fill="#94A3B8" />
+              <text x="468" y="186" fill="#334155" font-size="11.5" font-weight="600">9.00 yrs</text>
+            </g>
+
+            <!-- Vertical 3.0-Year Standard Lease Horizon Marker: x = 165 + 99 = 264 -->
+            <line x1="264" y1="24" x2="264" y2="205" stroke="#B8860B" stroke-width="2" stroke-dasharray="5,4" />
+            <rect x="196" y="4" width="136" height="19" rx="4" fill="#FBF6E8" stroke="#B8860B" stroke-width="1" />
+            <text x="264" y="17" text-anchor="middle" fill="#8A6300" font-size="10" font-weight="700">3.0-Yr Lease Horizon</text>
+          </svg>
+
+          <div class="mt-3 p-3 rounded-xl bg-teal-light/60 border border-teal/20 text-xs text-slate-700 leading-relaxed">
+            <strong>Strategic Alignment:</strong> Refreshing viable second generation fitted space is the only pathway clearing a 3-year lease payback, directly capturing <strong>JLL's 18 Nov 2026 "flight to efficiency"</strong> occupier thesis.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ASOKE MARKET INTELLIGENCE, TENANT RETENTION & THREE GROWTH ENGINES -->
+    <section id="market" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Section 03</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-dark mt-1">Market Intelligence, Retention &amp; Three Growth Engines</h2>
+        </div>
+        <p class="text-xs text-slate-500 max-w-md sm:text-right">
+          Select a tab below to review Q3/Nov 2026 Bangkok CBD benchmarks, occupier retention signals, and separately governed growth engines.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <!-- Tab Headers -->
+        <div class="flex flex-wrap border-b border-slate-200 bg-slate-50 px-4 pt-3 gap-2">
+          <button type="button" onclick="switchTab('tab-market')" id="btn-tab-market" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-navy text-navy-dark bg-white">
+            1. CBD &amp; Asoke Market Benchmarks
+          </button>
+          <button type="button" onclick="switchTab('tab-occupiers')" id="btn-tab-occupiers" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-navy-dark">
+            2. Occupier Ecosystem &amp; Retention
+          </button>
+          <button type="button" onclick="switchTab('tab-engines')" id="btn-tab-engines" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-navy-dark">
+            3. Three Growth Engines
+          </button>
+        </div>
+
+        <!-- Tab 1 Content -->
+        <div id="tab-market" class="tab-panel p-6 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-navy">Knight Frank (Q3 2026)</div>
+              <div class="text-xl font-serif font-bold text-navy-dark mt-1">76.4% / 73.0%</div>
+              <p class="text-xs text-slate-600 mt-1">Overall / Grade B occupancy. 44% green stock. Asoke avg asking: <strong>THB 903/m²</strong> ($26.63 USD).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-teal">CBRE (Q3 / 3 Dec 2026)</div>
+              <div class="text-xl font-serif font-bold text-navy-dark mt-1">79.8% Overall</div>
+              <p class="text-xs text-slate-600 mt-1">57,718 m² Q3 net take-up; 243,000 m² expected new supply over 2027 to 2031.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-gold">JLL (Q3 &amp; 18 Nov 2026)</div>
+              <div class="text-xl font-serif font-bold text-navy-dark mt-1">30.3% Vacancy</div>
+              <p class="text-xs text-slate-600 mt-1">Prime gross THB 1,008/m² ($29.73 USD). Highlights <strong>flight to efficiency</strong> via fitted second generation space.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-navy-light">Cushman &amp; Wakefield (Q3)</div>
+              <div class="text-xl font-serif font-bold text-navy-dark mt-1">23.5% CBD Gr. A</div>
+              <p class="text-xs text-slate-600 mt-1">CBD Grade A gross rent THB 941/m² ($27.75 USD); landlord incentives govern effective pricing.</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-navy-dark mb-3">Asoke Corridor &amp; Wider CBD Asking Rent Comparables</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-navy-dark">
+                    <th class="py-2.5 px-3 font-bold rounded-tl-lg">Property / Benchmark</th>
+                    <th class="py-2.5 px-3 font-bold">Location / Class</th>
+                    <th class="py-2.5 px-3 font-bold">Indicative Asking (THB / USD)</th>
+                    <th class="py-2.5 px-3 font-bold rounded-tr-lg">Positioning Takeaway</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="bg-gold-soft/40 font-semibold">
+                    <td class="py-2.5 px-3 text-navy-dark">GMM Grammy Place (Subject)</td>
+                    <td class="py-2.5 px-3">50 Sukhumvit 21 | Grade B+</td>
+                    <td class="py-2.5 px-3">THB 750–900 ($22.12–$26.54)</td>
+                    <td class="py-2.5 px-3">Dual access (Soi 21 &amp; 23), 4 AC windows, media ecosystem.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">JLL Watthana Live Office</td>
+                    <td class="py-2.5 px-3">Watthana Sub-market</td>
+                    <td class="py-2.5 px-3">THB 820–900 ($24.18–$26.54)</td>
+                    <td class="py-2.5 px-3">Aligns with GRAMMY Year 2 rate (THB 864.63/m²).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">Pier 111 (CBD Reference)</td>
+                    <td class="py-2.5 px-3">Ratchadamri | Grade A</td>
+                    <td class="py-2.5 px-3">THB 700–850 ($20.64–$25.07)</td>
+                    <td class="py-2.5 px-3">Wider CBD quality reference (~39,000 m², WELL V2 target).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">Fico Place</td>
+                    <td class="py-2.5 px-3">Asoke Montri | Grade B</td>
+                    <td class="py-2.5 px-3">THB 750 ($22.12)</td>
+                    <td class="py-2.5 px-3">Direct Asoke Grade B price comparator.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">STECON Tower (ex Sino-Thai)</td>
+                    <td class="py-2.5 px-3">Asoke Montri | Grade B (1986)</td>
+                    <td class="py-2.5 px-3">THB 650 ($19.17)</td>
+                    <td class="py-2.5 px-3">Older 1986 asset; compete on service &amp; fitted speed, not price war.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2 Content -->
+        <div id="tab-occupiers" class="tab-panel hidden p-6 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-navy">Captive Media Pillars</div>
+              <ul class="mt-2.5 space-y-2 text-xs text-slate-700 leading-relaxed">
+                <li><strong>GRAMMY:</strong> Floors 41–43 HQ, Fl. 21 Auditorium, Fl. 11–14 O Shopping &amp; GMM Z.</li>
+                <li><strong>ONEE:</strong> 9M 2026 Total Assets THB 11,403.54M ($336.29M USD) &amp; Equity THB 7,071.82M ($208.55M USD); ONE31, GMM25, GMMTV, A-Time, CHANGE2561.</li>
+                <li><strong>GMM Music:</strong> Fl. 31–33 &amp; 40 offices, Fl. 28/34 studios, international JVs.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal">External Corporate Occupiers</div>
+              <p class="mt-2.5 text-xs text-slate-700 leading-relaxed">
+                Publicly evidenced multi-tenant diversity across Floors 12 to 29 includes <strong>SAICO</strong>, <strong>ShopBack Thailand</strong>, <strong>RS Components</strong>, <strong>Marukome</strong>, <strong>Unitika Advance</strong>, <strong>Kirloskar Brothers</strong>, and <strong>Beyond IR</strong>.
+              </p>
+              <div class="mt-3 pt-2.5 border-t border-slate-200 text-[11px] text-slate-600">
+                <strong>Level 2 Destinations:</strong> GEMM HOUSE character café (opened 25 Aug 2026) and GMMTV SHOP require structured visitor pass and lift coordination.
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-900">Active Corridor Churn Signal</div>
+              <p class="mt-2.5 text-xs text-slate-700 leading-relaxed">
+                <strong>Morrison Express Corp. (Thailand) Ltd.</strong> (DBD Reg. 0105559074046), historically linked to Floor 12 Unit B6, is confirmed relocated to <strong>Serm-Mit Tower Unit 24-02</strong> (150 m away).
+              </p>
+              <div class="mt-3 pt-2.5 border-t border-amber-200/80 text-[11px] text-amber-900 font-medium">
+                Flagged for Day 1 to 15 rent roll audit; published relocation does not establish vacant possession.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3 Content -->
+        <div id="tab-engines" class="tab-panel hidden p-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Engine 1 -->
+            <div class="rounded-2xl p-5 border-2 border-navy bg-navy/[0.02] flex flex-col justify-between">
+              <div>
+                <div class="inline-block px-2.5 py-1 rounded-md bg-navy text-white text-[11px] font-bold uppercase">Engine 1 | Immediate</div>
+                <h4 class="text-lg font-bold text-navy-dark mt-2.5">Core Asset Performance</h4>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Protect the April 2027 anchor renewal and lift verified occupancy from 8X% towards 9X% via certified suites and Net Effective Rent discipline.
+                </p>
+                <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+                  <li>• Large partner suites &amp; 2nd-gen fitted offices.</li>
+                  <li>• B202 authenticated pre-loved luxury consignment boutique (not a bag spa).</li>
+                  <li>• Charter all-day communal dining &amp; Cubic fitness subject to engineering and legal due diligence.</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] font-semibold text-navy">
+                Gate: Certified NLA, signed rent roll &amp; NER approval
+              </div>
+            </div>
+
+            <!-- Engine 2 -->
+            <div class="rounded-2xl p-5 border border-teal/40 bg-teal-light/30 flex flex-col justify-between">
+              <div>
+                <div class="inline-block px-2.5 py-1 rounded-md bg-teal text-white text-[11px] font-bold uppercase">Engine 2 | Year 2+</div>
+                <h4 class="text-lg font-bold text-navy-dark mt-2.5">Adjacent Properties &amp; Land</h4>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Year 1 due diligence and Year 2+ activation strictly for formally designated Geurt Fah commercial mandates (Khao Yai / Chiang Mai holiday villas &amp; designated Sukhumvit Soi 38 investment land).
+                </p>
+                <div class="mt-3 p-2.5 rounded-lg bg-white/80 border border-teal/20 text-[11px] text-slate-700 leading-relaxed">
+                  <strong>Mandatory Underwriting Criteria:</strong> ADR, occupancy sensitivity, downside cash flow, replacement reserves, net-to-owner cash yield, payback, and a defined exit strategy.
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-teal/20 text-[11px] font-semibold text-teal">
+                Gate: Verified title, mandate, separate SPV &amp; P&amp;L
+              </div>
+            </div>
+
+            <!-- Engine 3 -->
+            <div class="rounded-2xl p-5 border border-gold/40 bg-gold-soft/40 flex flex-col justify-between">
+              <div>
+                <div class="inline-block px-2.5 py-1 rounded-md bg-gold text-white text-[11px] font-bold uppercase">Engine 3 | Exploratory</div>
+                <h4 class="text-lg font-bold text-navy-dark mt-2.5">Asset-Light Fee Services</h4>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  External fee-based leasing, property management, and commercial intelligence services for third-party owners once core capacity is proven.
+                </p>
+                <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+                  <li>• Validate one paying third-party pilot client before scaling.</li>
+                  <li>• Signed scope, clear liability, and positive net contribution.</li>
+                  <li>• Zero diversion of resources from GMM Grammy Place.</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gold/30 text-[11px] font-semibold text-gold">
+                Gate: One paying external client &amp; capacity sign-off
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PHASED SUSTAINABILITY (TREES-EB) & THAI STATUTORY COMPLIANCE -->
+    <section id="esg" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Section 04</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-dark mt-1">Phased Sustainability (TREES-EB) &amp; Thai Statutory Compliance</h2>
+        </div>
+        <p class="text-xs text-slate-500 max-w-md sm:text-right">
+          Calibrated TGBI TREES-EB fee calculator, realistic H2 2028 to 2029 pathway, and four pillar Thai statutory governance controls.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive TGBI TREES-EB Fee Calculator -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-navy-dark">Interactive TGBI TREES-EB v1.0 Fee Calculator</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-4">Official TGBI direct fee schedule (effective 15 Aug 2022, incl. 7% VAT). Select assessment area basis:</p>
+
+            <div class="grid grid-cols-3 gap-2 mb-5">
+              <button type="button" onclick="setTreesBasis('nla')" id="trees-btn-nla" class="trees-btn px-2.5 py-2.5 rounded-xl text-xs font-bold bg-navy text-white border border-navy transition">
+                Provisional NLA<br/><span class="font-normal text-[11px] opacity-90">38,502.20 m²</span>
+              </button>
+              <button type="button" onclick="setTreesBasis('jll')" id="trees-btn-jll" class="trees-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:border-navy transition">
+                JLL Marketed<br/><span class="font-normal text-[11px] opacity-80">38,587 m²</span>
+              </button>
+              <button type="button" onclick="setTreesBasis('gross')" id="trees-btn-gross" class="trees-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:border-navy transition">
+                Gross Usable<br/><span class="font-normal text-[11px] opacity-80">~49,000 m²</span>
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Registration Fee</span>
+                <span id="trees-reg" class="font-semibold text-slate-900">THB 24,000</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Assessment Fee (THB 9/m²)</span>
+                <span id="trees-assess" class="font-semibold text-slate-900">THB 346,520</span>
+              </div>
+              <div class="flex justify-between border-t border-slate-200 pt-2">
+                <span class="font-bold text-navy-dark">Total Direct TGBI Fee (incl. 7% VAT)</span>
+                <span id="trees-total" class="font-bold text-teal text-sm">THB 396,456 ($11,691 USD)</span>
+              </div>
+            </div>
+
+            <div class="mt-4 text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <p><strong>Realistic Award Window:</strong> <strong>H2 2028 to 2029</strong> (mandatory 12-month continuous energy metering under EA P2/EA 1). 2027 focuses on metering, 5 pass/fail prerequisites, R-22 refrigerant audit (EA 4), ±10% ventilation (IE P1), and Legionella control (EP 4).</p>
+              <p><strong>Commercial Discipline:</strong> Zero automatic FAR bonus applies to an existing tower; direct fees exclude TREES-A EB consultants, IAQ/TAB testing, and MEP retrofits.</p>
+            </div>
+
+            <!-- 100-Point TREES-EB Rubric Summary Bars -->
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-navy">TREES-EB v1.0 100-Point Scoring Tiers</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                <div class="p-2 rounded-lg bg-slate-100 border border-slate-200 text-center">
+                  <div class="font-bold text-slate-800">Certified</div>
+                  <div class="text-slate-600">35–44 pts</div>
+                </div>
+                <div class="p-2 rounded-lg bg-teal-light/70 border border-teal/30 text-center">
+                  <div class="font-bold text-teal">Silver (Target)</div>
+                  <div class="text-slate-700">45–54 pts</div>
+                </div>
+                <div class="p-2 rounded-lg bg-gold-soft/70 border border-gold/30 text-center">
+                  <div class="font-bold text-gold">Gold</div>
+                  <div class="text-slate-700">55–74 pts</div>
+                </div>
+                <div class="p-2 rounded-lg bg-navy/5 border border-navy/20 text-center">
+                  <div class="font-bold text-navy">Platinum</div>
+                  <div class="text-slate-700">75+ pts</div>
+                </div>
+              </div>
+            </div>
+          </div>
+      <!-- Interactive 4-Phase 100-Day Roadmap -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <button type="button" onclick="selectPhase(1)" id="phase-btn-1" class="phase-btn text-left p-4 rounded-xl border-2 border-navy bg-navy text-white transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-gold-bright">Phase 1 | Days 1–15</div>
+            <div class="font-bold text-sm mt-1">Listen &amp; Baseline</div>
+          </button>
+          <button type="button" onclick="selectPhase(2)" id="phase-btn-2" class="phase-btn text-left p-4 rounded-xl border border-slate-200 bg-slate-50 text-navy-dark hover:border-navy transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-teal">Phase 2 | Days 16–30</div>
+            <div class="font-bold text-sm mt-1">Agree Baselines &amp; RPT Path</div>
+          </button>
+          <button type="button" onclick="selectPhase(3)" id="phase-btn-3" class="phase-btn text-left p-4 rounded-xl border border-slate-200 bg-slate-50 text-navy-dark hover:border-navy transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-gold">Phase 3 | Days 31–60</div>
+            <div class="font-bold text-sm mt-1">Suite Packs &amp; Feasibility</div>
+          </button>
+          <button type="button" onclick="selectPhase(4)" id="phase-btn-4" class="phase-btn text-left p-4 rounded-xl border border-slate-200 bg-slate-50 text-navy-dark hover:border-navy transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-navy">Phase 4 | Days 61–100</div>
+            <div class="font-bold text-sm mt-1">Authorised Renewals &amp; 2027 Plan</div>
+          </button>
+        </div>
+
+        <div id="phase-detail-box" class="rounded-xl bg-slate-50 border border-slate-200 p-5">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="max-w-2xl">
+              <div id="phase-tag" class="text-xs font-bold uppercase tracking-wider text-teal">Phase 1 | Days 1 to 15</div>
+              <h3 id="phase-title" class="text-xl font-bold text-navy-dark mt-1">Listen, Walk the Building &amp; Start 7 Baselines</h3>
+              <p id="phase-desc" class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                Meet established leadership and Engineering, Leasing, Finance, Security, Housekeeping, and Tenant Services leads. Join daily floor walkrounds, honour established reporting lines, and open the 7 mandatory baselines (rent roll, certified NLA, Form Ror.1, and Floor 12 Unit B6 audit).
+              </p>
+            </div>
+            <div class="md:w-72 shrink-0 bg-white rounded-xl p-4 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gold">Key Management Output</div>
+              <p id="phase-gate" class="text-xs text-slate-700 mt-1.5 leading-relaxed font-medium">
+                Confidential handover log, safety-critical priority check, and initial April 2027 renewal abstract.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q1–Q4 2027 Delivery Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-navy">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy">Q1 2027 (Jan–Mar)</div>
+          <div class="font-bold text-sm text-navy-dark mt-1">Anchor Renewal &amp; Baseline</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Lock GRAMMY renewal heads of terms &amp; RPT approvals; audit 100% of rent roll, Form Ror.1 &amp; OPEX baseline.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-teal">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal">Q2 2027 (Apr–Jun)</div>
+          <div class="font-bold text-sm text-navy-dark mt-1">Execution &amp; Vendor SLAs</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Execute 30 Apr GRAMMY renewal; launch 2nd-gen fitted suite tours; deploy monthly FM vendor SLA scorecards.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-gold">
+          <div class="text-xs font-bold uppercase tracking-wider text-gold">Q3 2027 (Jul–Sep)</div>
+          <div class="font-bold text-sm text-navy-dark mt-1">Energy, Retention &amp; ONE31</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Metered HVAC condenser-loop review; advance ONE31 Studio renewal terms ahead of 30 Nov; run CSAT/NPS survey.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-navy-dark">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-dark">Q4 2027 (Oct–Dec)</div>
+          <div class="font-bold text-sm text-navy-dark mt-1">2028 Rollover &amp; Budget</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Finalise ONE31 Studio renewal; lock Apr 2028 ONEE &amp; GMMTV heads of terms; approve 2028 budget &amp; CAPEX slate.</p>
+        </div>
+      </div>
+
+      <!-- Executive Next Step Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-navy-dark via-navy to-teal p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-widest text-gold-bright">Proposed Next Step</div>
+          <h3 class="text-2xl font-serif font-bold text-white mt-1">Joint Building Walkround with Khun Bongkoch &amp; Team Leaders</h3>
+          <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed">
+            I would warmly welcome the opportunity to meet again and walk GMM Grammy Place together with you and the established team leaders to review the April 2027 renewal priorities, inspect available suites, and hear first hand which operational improvements matter most to current occupiers.
+          </p>
+        </div>
+        <div class="shrink-0 bg-white/10 border border-gold-bright/50 rounded-xl px-5 py-4 text-center">
+          <div class="text-sm font-serif font-bold text-gold-bright">Areewan C.</div>
+          <div class="text-xs text-slate-200 mt-0.5">Candidate, Head of Property Management</div>
+          <div class="text-[11px] text-slate-300 mt-1">Geurt Fah Co., Ltd. | GMM Grammy Place</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>GMM Grammy Place | 2027 Property Management &amp; Asset Value Strategy</div>
+      <div class="text-right">Initial drafting: 13–19 October 2026 | Research cut-off: 29 October 2026 (incorporating selected supplementary Q3/post-cut-off market and corporate disclosures) | Spot FX reference: THB 33.91 per USD.</div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    const FX_RATE = 33.91;
+
+    // 1. Floating Tooltip Logic for SVG Charts
+    const tooltip = document.getElementById('chart-tooltip');
+    const tooltipTitle = document.getElementById('tooltip-title');
+    const tooltipBody = document.getElementById('tooltip-body');
+
+    document.querySelectorAll('.svg-interactive-bar').forEach(el => {
+      el.addEventListener('mouseenter', (e) => {
+        const title = el.getAttribute('data-title') || '';
+        const bodyLines = (el.getAttribute('data-body') || '').split('|');
+        tooltipTitle.textContent = title;
+        tooltipBody.innerHTML = bodyLines.map(line => `<div>${line}</div>`).join('');
+        tooltip.classList.add('visible');
+      });
+      el.addEventListener('mousemove', (e) => {
+        const pad = 14;
+        let left = e.clientX + pad;
+        let top = e.clientY + pad;
+        if (left + 300 > window.innerWidth) left = e.clientX - 310;
+        if (top + 130 > window.innerHeight) top = e.clientY - 120;
+        tooltip.style.left = left + 'px';
+        tooltip.style.top = top + 'px';
+      });
+      el.addEventListener('mouseleave', () => {
+        tooltip.classList.remove('visible');
+      });
+    });
+
+    // 2. April 2027 Partial Surrender Simulator
+    const slider = document.getElementById('surrender-slider');
+    const pctLabel = document.getElementById('sim-pct-label');
+    const simArea = document.getElementById('sim-area');
+    const simOcc = document.getElementById('sim-occ');
+    const simRev = document.getElementById('sim-rev');
+    const simRevUsd = document.getElementById('sim-rev-usd');
+    const simVal = document.getElementById('sim-val');
+    const simValUsd = document.getElementById('sim-val-usd');
+
+    function updateSimulator() {
+      const pct = parseFloat(slider.value);
+      const grammyArea = 17137.33;
+      const towerBase = 38502.20;
+      const rateYr2 = 864.63;
+
+      const surrendered = grammyArea * (pct / 100);
+      const occPts = (surrendered / towerBase) * 100;
+      const annualRevM = (surrendered * rateYr2 * 12) / 1e6;
+      const annualRevUsdM = annualRevM / FX_RATE;
+
+      const noiM = annualRevM * 0.55;
+      const valLowM = noiM / 0.085;
+      const valHighM = noiM / 0.075;
+      const valLowUsdM = valLowM / FX_RATE;
+      const valHighUsdM = valHighM / FX_RATE;
+
+      pctLabel.textContent = pct + '%';
+      simArea.textContent = Math.round(surrendered).toLocaleString('en-GB') + ' m²';
+      simOcc.textContent = '-' + occPts.toFixed(2) + ' pts';
+      simRev.textContent = 'THB ' + annualRevM.toFixed(2) + 'M';
+      simRevUsd.textContent = '($' + annualRevUsdM.toFixed(2) + 'M USD/yr)';
+      simVal.textContent = valLowM.toFixed(1) + '–' + valHighM.toFixed(1) + 'M';
+      simValUsd.textContent = '($' + valLowUsdM.toFixed(2) + '–$' + valHighUsdM.toFixed(2) + 'M USD)';
+    }
+    slider.addEventListener('input', updateSimulator);
+    updateSimulator();
+
+    // 3. Interactive 3-Tab Module (Section 3)
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('border-navy', 'text-navy-dark', 'bg-white', 'font-bold');
+        btn.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
+      });
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
+      activeBtn.classList.add('border-navy', 'text-navy-dark', 'bg-white', 'font-bold');
+    }
+
+    // 4. Interactive TGBI TREES-EB Fee Calculator
+    const treesData = {
+      nla: { reg: 'THB 24,000', assess: 'THB 346,520', total: 'THB 396,456 ($11,691 USD)' },
+      jll: { reg: 'THB 24,000', assess: 'THB 347,283', total: 'THB 397,273 ($11,716 USD)' },
+      gross: { reg: 'THB 24,000', assess: 'THB 441,000', total: 'THB 497,550 ($14,673 USD)' }
+    };
+
+    function setTreesBasis(key) {
+      const d = treesData[key];
+      document.getElementById('trees-reg').textContent = d.reg;
+      document.getElementById('trees-assess').textContent = d.assess;
+      document.getElementById('trees-total').textContent = d.total;
+
+      document.querySelectorAll('.trees-btn').forEach(b => {
+        b.classList.remove('bg-navy', 'text-white', 'border-navy', 'font-bold');
+        b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200', 'font-semibold');
+      });
+      const active = document.getElementById('trees-btn-' + key);
+      active.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200', 'font-semibold');
+      active.classList.add('bg-navy', 'text-white', 'border-navy', 'font-bold');
+    }
+
+    // 5. Interactive 4-Phase 100-Day Roadmap
+    const phases = {
+      1: {
+        tag: 'Phase 1 | Days 1 to 15',
+        title: 'Listen, Walk the Building & Start 7 Baselines',
+        desc: 'Meet established leadership and Engineering, Leasing, Finance, Security, Housekeeping, and Tenant Services leads. Join daily floor walkrounds, honour established reporting lines, and open the 7 mandatory baselines (rent roll, certified NLA, Form Ror.1, and Floor 12 Unit B6 audit).',
+        gate: 'Confidential handover log, safety-critical priority check, and initial April 2027 renewal abstract.'
+      },
+      2: {
+        tag: 'Phase 2 | Days 16 to 30',
+        title: 'Agree Verified Baselines & RPT Governance Path',
+        desc: 'Close all 7 baseline reviews with Finance and Engineering. Confirm TorChor. 46/2568 classification and approval timetable with Legal and the Company Secretary, and hold separate renewal discussions with GMM Music and GMM O Shopping.',
+        gate: 'Day 30 Decision Gate: Sign off verified occupancy baseline, urgent operating fixes, and renewal timetable.'
+      },
+      3: {
+        tag: 'Phase 3 | Days 31 to 60',
+        title: 'Suite Packs, Qualified Pipeline & Feasibility',
+        desc: 'Launch landlord-approved suite packs for large partner suites and test 2nd-generation fitted office demand. Screen Charter, Cubic, B202 consignment, and reversible pilots strictly on Net Effective Rent, engineering capacity, and Thai statutory permits.',
+        gate: 'Day 60 Decision Gate: Compare qualified proposals on NER, fit-out payback, and expected handover.'
+      },
+      4: {
+        tag: 'Phase 4 | Days 61 to 100',
+        title: 'Authorised Renewals, Scorecard & Long-Term Continuity',
+        desc: 'Progress authorised GRAMMY renewal heads of terms, convert ranked leasing pipeline towards 9X% occupancy, deploy monthly FM vendor SLA scorecards, and establish the rolling 12-month asset and TREES-EB metering roadmap alongside the established team.',
+        gate: 'Day 100 Decision Gate: Approve full 2027 execution plan, monthly KPI scorecard, and gated CAPEX cases.'
+      }
+    };
+// ... existing code ... -->
